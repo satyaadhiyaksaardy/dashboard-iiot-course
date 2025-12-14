@@ -1,0 +1,35 @@
+# Development Dockerfile for hot reloading
+FROM node:18-alpine
+
+# Install dependencies for better compatibility
+RUN apk add --no-cache libc6-compat
+
+WORKDIR /app
+
+# Copy package files
+COPY package.json package-lock.json* pnpm-lock.yaml* ./
+
+# Install dependencies
+RUN \
+  if [ -f pnpm-lock.yaml ]; then corepack enable pnpm && pnpm i; \
+  elif [ -f package-lock.json ]; then npm ci; \
+  else echo "Lockfile not found." && exit 1; \
+  fi
+
+# Copy source code
+COPY . .
+
+# Expose port
+EXPOSE 3000
+
+# Set environment
+ENV NODE_ENV development
+ENV PORT 3000
+ENV HOSTNAME "0.0.0.0"
+
+# Start development server
+CMD \
+  if [ -f pnpm-lock.yaml ]; then corepack enable pnpm && pnpm dev; \
+  elif [ -f package-lock.json ]; then npm run dev; \
+  else echo "Lockfile not found." && exit 1; \
+  fi

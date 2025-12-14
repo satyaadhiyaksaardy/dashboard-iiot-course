@@ -1,0 +1,235 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+:root {
+  /* Updated to deep navy background with subtle texture */
+  --background: oklch(0.08 0.02 240); /* Deep navy #0f0f23 */
+  --foreground: oklch(0.98 0 0); /* Near white #fafafa */
+  --card: oklch(0.15 0.02 240); /* Dark navy card #1a1a2e */
+  --card-foreground: oklch(0.98 0 0); /* Near white */
+  --popover: oklch(0.12 0.02 240); /* Darker navy #16213e */
+  --popover-foreground: oklch(0.98 0 0); /* Near white */
+  --primary: oklch(0.65 0.15 145); /* Seafoam green */
+  --primary-foreground: oklch(1 0 0); /* White */
+  --secondary: oklch(0.7 0.15 85); /* Amber yellow */
+  --secondary-foreground: oklch(1 0 0); /* White */
+  --muted: oklch(0.2 0.02 240); /* Muted navy */
+  --muted-foreground: oklch(0.7 0 0); /* Light gray */
+  --accent: oklch(0.6 0.15 250); /* Cyan blue */
+  --accent-foreground: oklch(1 0 0); /* White */
+  --destructive: oklch(0.55 0.2 25); /* Critical red */
+  --destructive-foreground: oklch(1 0 0); /* White */
+  --border: oklch(0.25 0.02 240); /* Border navy */
+  --input: oklch(0.12 0.02 240); /* Input background */
+  --ring: oklch(0.6 0.15 250); /* Blue focus ring */
+  --chart-1: oklch(0.65 0.15 145); /* Green */
+  --chart-2: oklch(0.7 0.15 85); /* Yellow */
+  --chart-3: oklch(0.55 0.2 25); /* Red */
+  --chart-4: oklch(0.6 0.15 250); /* Blue */
+  --chart-5: oklch(1 0 0); /* White */
+  --radius: 0.75rem;
+  --sidebar: oklch(0.08 0.02 240); /* Same as background */
+  --sidebar-foreground: oklch(0.98 0 0); /* Near white */
+  --sidebar-primary: oklch(0.15 0.02 240); /* Card color */
+  --sidebar-primary-foreground: oklch(0.98 0 0); /* Near white */
+  --sidebar-accent: oklch(0.6 0.15 250); /* Blue accent */
+  --sidebar-accent-foreground: oklch(1 0 0); /* White */
+  --sidebar-border: oklch(0.25 0.02 240); /* Border navy */
+  --sidebar-ring: oklch(0.6 0.15 250); /* Blue ring */
+
+  /* NICU status colors with enhanced glow */
+  --status-calm: oklch(0.65 0.15 145); /* Seafoam green */
+  --status-discomfort: oklch(0.7 0.15 85); /* Amber yellow */
+  --status-critical: oklch(0.55 0.2 25); /* Critical red */
+  --status-listening: oklch(0.6 0.15 250); /* Cyan blue */
+}
+
+.dark {
+  /* Updated dark mode colors to match new navy theme */
+  --background: oklch(0.08 0.02 240);
+  --foreground: oklch(0.98 0 0);
+  --card: oklch(0.15 0.02 240);
+  --card-foreground: oklch(0.98 0 0);
+  --popover: oklch(0.12 0.02 240);
+  --popover-foreground: oklch(0.98 0 0);
+  --primary: oklch(0.65 0.15 145);
+  --primary-foreground: oklch(1 0 0);
+  --secondary: oklch(0.7 0.15 85);
+  --secondary-foreground: oklch(1 0 0);
+  --muted: oklch(0.2 0.02 240);
+  --muted-foreground: oklch(0.7 0 0);
+  --accent: oklch(0.6 0.15 250);
+  --accent-foreground: oklch(1 0 0);
+  --destructive: oklch(0.55 0.2 25);
+  --destructive-foreground: oklch(1 0 0);
+  --border: oklch(0.25 0.02 240);
+  --input: oklch(0.12 0.02 240);
+  --ring: oklch(0.6 0.15 250);
+  --chart-1: oklch(0.65 0.15 145);
+  --chart-2: oklch(0.7 0.15 85);
+  --chart-3: oklch(0.55 0.2 25);
+  --chart-4: oklch(0.6 0.15 250);
+  --chart-5: oklch(1 0 0);
+  --sidebar: oklch(0.08 0.02 240);
+  --sidebar-foreground: oklch(0.98 0 0);
+  --sidebar-primary: oklch(0.15 0.02 240);
+  --sidebar-primary-foreground: oklch(0.98 0 0);
+  --sidebar-accent: oklch(0.6 0.15 250);
+  --sidebar-accent-foreground: oklch(1 0 0);
+  --sidebar-border: oklch(0.25 0.02 240);
+  --sidebar-ring: oklch(0.6 0.15 250);
+
+  --status-calm: oklch(0.65 0.15 145);
+  --status-discomfort: oklch(0.7 0.15 85);
+  --status-critical: oklch(0.55 0.2 25);
+  --status-listening: oklch(0.6 0.15 250);
+}
+
+@theme inline {
+  /* Updated to use Sora font */
+  --font-sans: var(--font-sora);
+  --font-mono: var(--font-geist-mono);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+
+  /* Added custom NICU status color tokens */
+  --color-status-calm: var(--status-calm);
+  --color-status-discomfort: var(--status-discomfort);
+  --color-status-critical: var(--status-critical);
+  --color-status-listening: var(--status-listening);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground;
+    /* Added subtle grid pattern background */
+    background-image: radial-gradient(circle at 1px 1px, rgba(255, 255, 255, 0.02) 1px, transparent 0);
+    background-size: 20px 20px;
+  }
+}
+
+/* Enhanced glassmorphism and glow effects */
+.glass-card {
+  background: rgba(255, 255, 255, 0.05);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+}
+
+.glass-sidebar {
+  background: rgba(15, 15, 35, 0.8);
+  backdrop-filter: blur(20px);
+  border-right: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.glow-calm {
+  box-shadow: 0 0 20px rgba(34, 197, 94, 0.3);
+  border-color: var(--status-calm);
+}
+
+.glow-discomfort {
+  box-shadow: 0 0 20px rgba(245, 158, 11, 0.3);
+  border-color: var(--status-discomfort);
+}
+
+.glow-critical {
+  box-shadow: 0 0 20px rgba(220, 38, 38, 0.4);
+  border-color: var(--status-critical);
+  animation: pulse-critical-glow 2s infinite;
+}
+
+.glow-listening {
+  box-shadow: 0 0 20px rgba(59, 130, 246, 0.3);
+  border-color: var(--status-listening);
+}
+
+@keyframes pulse-critical-glow {
+  0%,
+  100% {
+    box-shadow: 0 0 20px rgba(220, 38, 38, 0.4);
+  }
+  50% {
+    box-shadow: 0 0 30px rgba(220, 38, 38, 0.6);
+  }
+}
+
+/* Fix dropdown positioning when in fixed header - only target menu dropdowns */
+[role="menu"] {
+  position: fixed !important;
+  top: 4rem !important;
+  right: 1rem !important;
+  left: auto !important;
+  transform: none !important;
+}
+
+/* Fix the dropdown menu wrapper positioning - must override inline styles from Radix */
+[data-radix-popper-content-wrapper]:has([role="menu"]) {
+  position: fixed !important;
+  top: 0 !important;
+  left: 0 !important;
+  right: auto !important;
+  width: 100vw !important;
+  height: 100vh !important;
+  transform: none !important;
+  pointer-events: none !important;
+}
+
+.timeline-line {
+  background: linear-gradient(
+    to bottom,
+    rgba(59, 130, 246, 0.5) 0%,
+    rgba(59, 130, 246, 0.2) 50%,
+    rgba(59, 130, 246, 0.1) 100%
+  );
+}
+
+/* Added smooth transitions for all interactive elements */
+.smooth-transition {
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Enhanced button hover effects */
+.nav-button-active {
+  background: rgba(59, 130, 246, 0.2);
+  border-left: 3px solid var(--accent);
+  box-shadow: 0 0 15px rgba(59, 130, 246, 0.3);
+}

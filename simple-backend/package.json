@@ -1,0 +1,23 @@
+{
+  "name": "baby-monitor-backend",
+  "version": "1.0.0",
+  "description": "Backend server for the Baby Monitor project.",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "keywords": [
+    "iot",
+    "mqtt",
+    "express",
+    "sqlite"
+  ],
+  "author": "Gemini",
+  "license": "ISC",
+  "dependencies": {
+    "cors": "^2.8.5",
+    "express": "^4.19.2",
+    "mqtt": "^5.3.5",
+    "sqlite3": "^5.1.7"
+  }
+}
