@@ -1,10 +1,28 @@
-# Hush - NICU Monitoring Dashboard
+# HUSH - NICU Monitoring Dashboard
 
 A real-time monitoring dashboard for Neonatal Intensive Care Units (NICU) that provides AI-powered infant cry analysis and comprehensive care management.
 
+![HUSH Dashboard Overview](HUSH-NICU-Monitoring-Dashboard.png)
+
 ## Overview
 
-Hush is designed specifically for clinical environments, offering healthcare professionals a sophisticated yet intuitive interface to monitor infant well-being through advanced sound analysis and real-time status tracking.
+HUSH is designed specifically for clinical environments, offering healthcare professionals a sophisticated yet intuitive interface to monitor infant well-being through advanced sound analysis and real-time status tracking.
+
+### Dashboard Screenshots
+
+<details>
+<summary>Click to view more screenshots</summary>
+
+**Main Dashboard**
+![HUSH Main Dashboard](HUSH-NICU-Monitoring-Dashboard.png)
+
+**Interactive Hover Details**
+![HUSH Hover View](HUSH-NICU-Monitoring-Dashboard-hover.png)
+
+**Detailed Infant Information**
+![HUSH Detail View](HUSH-NICU-Monitoring-Dashboard-detail.png)
+
+</details>
 
 ### Key Features
 
